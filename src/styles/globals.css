@@ -3,20 +3,73 @@
 @import './themes.css';
 @config '../../tailwind.config.ts';
 
-@font-face {
-  font-family: 'DM Sans';
-  src: url('/fonts/dm-sans.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+@theme {
+  --font-sans: var(--font-poppins), 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-poppins), 'Helvetica Neue', Arial, sans-serif;
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 @layer base {
   * {
-    border: hsl(var(--border));
+    border-color: hsl(var(--border));
   }
-
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
   body {
-    @apply min-h-screen border-border bg-background font-sans text-foreground;
+    @apply min-h-screen bg-background font-sans text-foreground;
   }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+  }
+}
+
+@layer components {
+  .m-card {
+    @apply rounded-2xl border border-border bg-card text-card-foreground;
+  }
+  .m-input {
+    @apply h-11 w-full rounded-xl border border-input bg-card px-3.5 text-[15px] outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 disabled:opacity-60;
+  }
+  .m-label {
+    @apply mb-1.5 block text-[13px] font-medium text-muted-foreground;
+  }
+  .m-link {
+    @apply font-medium text-primary hover:underline underline-offset-4;
+  }
+  .m-chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1.5 text-[13px] font-medium transition hover:bg-accent hover:text-accent-foreground;
+  }
+  .m-table {
+    @apply w-full text-left text-sm;
+  }
+  .m-table th {
+    @apply border-b border-border bg-secondary/50 px-4 py-2.5 text-[12px] font-semibold text-muted-foreground whitespace-nowrap;
+  }
+  .m-table td {
+    @apply border-b border-border/60 px-4 py-3.5 align-middle whitespace-nowrap;
+  }
+  .m-table tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+#nprogress .bar {
+  background: hsl(var(--primary)) !important;
+}
+
+/* Flat design: no shadows anywhere (focus rings stay — they are outlines, not shadows). */
+*,
+::before,
+::after {
+  --tw-shadow: 0 0 #0000 !important;
+  --tw-inset-shadow: 0 0 #0000 !important;
+  --tw-drop-shadow: initial !important;
+  text-shadow: none !important;
 }

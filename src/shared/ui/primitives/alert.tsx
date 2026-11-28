@@ -14,9 +14,9 @@ const alertVariants = cva(
         secondary:
           'bg-secondary [&>svg]:text-current *:data-[slot=alert-description]:text-secondary-foreground',
         pending:
-          'bg-orange-100 [&>svg]:text-current *:data-[slot=alert-description]:text-orange-700',
+          'bg-accent [&>svg]:text-current *:data-[slot=alert-description]:text-accent-foreground',
         success:
-          'bg-green-100 [&>svg]:text-current *:data-[slot=alert-description]:text-green-700',
+          'bg-success/10 [&>svg]:text-current *:data-[slot=alert-description]:text-success',
       },
     },
     defaultVariants: {

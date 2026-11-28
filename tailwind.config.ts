@@ -56,6 +56,19 @@ const config = {
           foreground: 'hsl(var(--primary-foreground))',
         },
         ring: 'hsl(var(--ring))',
+        success: {
+          DEFAULT: 'hsl(var(--success))',
+          foreground: 'hsl(var(--success-foreground))',
+        },
+        info: {
+          DEFAULT: 'hsl(var(--info))',
+          foreground: 'hsl(var(--info-foreground))',
+        },
+        rating: 'hsl(var(--rating))',
+        overlay: {
+          DEFAULT: 'hsl(var(--overlay))',
+          foreground: 'hsl(var(--overlay-foreground))',
+        },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
@@ -74,18 +87,6 @@ const config = {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
-      },
-      fontFamily: {
-        sans: [
-          'DM Sans',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'Segoe UI',
-          'Roboto',
-          'Helvetica Neue',
-          'Ubuntu',
-          'sans-serif',
-        ],
       },
       keyframes: {
         'accordion-slide-up': {

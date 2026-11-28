@@ -13,7 +13,7 @@ const buttonVariants = cva(
         default:
           'items-center justify-center text-primary-foreground after:bg-primary hover:after:scale-105',
         destructive:
-          'bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20',
+          'bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20',
         outline:
           'hover:text-accent-foreground after:border after:border-border hover:after:bg-accent hover:after:scale-105',
         secondary:

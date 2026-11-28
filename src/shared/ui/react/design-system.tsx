@@ -232,7 +232,7 @@ export const Prose = ({
         '[&_details]:my-4 [&_details]:rounded-sm [&_details]:border [&_details]:px-4 [&_details]:py-2',
         '[&_summary]:cursor-pointer [&_summary]:font-semibold focus-visible:[&_summary]:outline-hidden',
         // Interactive elements
-        '[&_kbd]:rounded-sm [&_kbd]:border [&_kbd]:bg-muted [&_kbd]:px-1.5 [&_kbd]:py-0.5 [&_kbd]:align-middle [&_kbd]:font-mono [&_kbd]:text-sm [&_kbd]:shadow-xs',
+        '[&_kbd]:rounded-sm [&_kbd]:border [&_kbd]:bg-muted [&_kbd]:px-1.5 [&_kbd]:py-0.5 [&_kbd]:align-middle [&_kbd]:font-mono [&_kbd]:text-sm',
         // Abbreviations
         '[&_abbr]:cursor-help [&_abbr]:border-b [&_abbr]:border-dotted [&_abbr]:decoration-muted-foreground [&_abbr]:underline-offset-2',
         isArticle && 'max-w-prose',
