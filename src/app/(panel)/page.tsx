@@ -1,9 +1,9 @@
 import { ArrowDownRight, ArrowUpRight, ChevronRight, Clapperboard, Eye, Heart, Link2, MapPin, MessageCircle, MousePointerClick, Plus, ShoppingBag, Tag, TicketPercent, TrendingUp, UserRoundPlus, Users, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { CopyField } from '@/features/creator/copy-field';
-import { apiOr } from '@/lib/api';
-import { money } from '@/lib/format';
-import type { Creator, Insights } from '@/lib/types';
+import { apiOr } from '@/services/http/api';
+import { money } from '@/shared/lib/format';
+import type { Creator, Insights } from '@/shared/types';
 import { getT } from '@/shared/i18n/server';
 import { cn } from '@/shared/lib/utils';
 import { Btn } from '@/shared/ui/m/button';

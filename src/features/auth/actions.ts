@@ -1,10 +1,10 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { api } from '@/lib/api';
-import { str, type ActionState } from '@/lib/form';
-import { clearToken, setToken } from '@/lib/session';
-import type { User } from '@/lib/types';
+import { api } from '@/services/http/api';
+import { str, type ActionState } from '@/shared/lib/form';
+import { clearAccessToken, setAccessToken } from '@/services/auth/token.service';
+import type { User } from '@/shared/types';
 
 export type AuthState = (NonNullable<ActionState> & { step?: 'credentials' | 'otp'; email?: string; purpose?: 'login' | 'register' }) | null;
 
@@ -33,11 +33,11 @@ export async function verifyAuth(_: AuthState, fd: FormData): Promise<AuthState>
   if (role && !r.data.user.roles.includes(role as User['roles'][number])) {
     return { step: 'credentials', purpose, email, error: 'ROLE_REQUIRED' };
   }
-  await setToken(r.data.accessToken);
+  await setAccessToken(r.data.accessToken);
   redirect(str(fd, 'next') || '/');
 }
 
 export async function logout() {
-  await clearToken();
+  await clearAccessToken();
   redirect('/');
 }

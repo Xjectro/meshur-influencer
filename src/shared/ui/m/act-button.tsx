@@ -1,6 +1,6 @@
 'use client';
 
-import type { ActionState } from '@/lib/form';
+import type { ActionState } from '@/shared/lib/form';
 import { ActionForm } from './action-form';
 import { confirmDialog } from './error-dialog';
 import type { BtnProps } from './button';

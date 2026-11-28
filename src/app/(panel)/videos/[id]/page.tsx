@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { CommentsPanel } from '@/features/creator/comments-panel';
 import { PostForm } from '@/features/creator/post-form';
-import { apiOr } from '@/lib/api';
-import type { Post } from '@/lib/types';
+import { apiOr } from '@/services/http/api';
+import type { Post } from '@/shared/types';
 import { getT } from '@/shared/i18n/server';
 import { Btn } from '@/shared/ui/m/button';
 import { PageHeader } from '@/shared/ui/m/card';

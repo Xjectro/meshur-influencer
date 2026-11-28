@@ -1,7 +1,7 @@
 import { Clapperboard, Link2, ShoppingBag, Tag } from 'lucide-react';
-import { apiOr } from '@/lib/api';
-import { date, money } from '@/lib/format';
-import type { Paged, ReferredOrder } from '@/lib/types';
+import { apiOr } from '@/services/http/api';
+import { date, money } from '@/shared/lib/format';
+import type { Paged, ReferredOrder } from '@/shared/types';
 import { getT } from '@/shared/i18n/server';
 import { StatusBadge } from '@/shared/ui/m/badge';
 import { Card, Empty, PageHeader } from '@/shared/ui/m/card';

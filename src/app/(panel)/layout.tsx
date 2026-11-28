@@ -1,8 +1,8 @@
 import { Clapperboard, ExternalLink, LayoutDashboard, ShoppingBag, UserRound, Wallet } from 'lucide-react';
 import { redirect } from 'next/navigation';
-import { apiOr } from '@/lib/api';
-import { getMe } from '@/lib/session';
-import type { Creator } from '@/lib/types';
+import { apiOr } from '@/services/http/api';
+import { getMe } from '@/services/auth/auth.service';
+import type { Creator } from '@/shared/types';
 import { getT } from '@/shared/i18n/server';
 import { DashboardShell } from '@/shared/layout/dashboard-shell';
 

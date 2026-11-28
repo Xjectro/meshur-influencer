@@ -2,21 +2,10 @@
 
 import { logger } from '@/services/logger/logger.service';
 import { handleApiError } from './error-handler';
-import { requestInterceptor, responseInterceptor } from './interceptors';
+import { type RequestOptions, requestInterceptor, responseInterceptor } from './interceptors';
+import { apiUrl } from './url';
 
-const BASE_URL = process.env.API_URL;
-
-function resolveUrl(url: string): string {
-  if (url.startsWith('http://') || url.startsWith('https://')) {
-    return url;
-  }
-
-  if (!BASE_URL) {
-    throw new Error('API_URL is not set');
-  }
-
-  return `${BASE_URL}/v1${url}`;
-}
+const resolveUrl = apiUrl;
 
 async function parseResponse<T>(response: Response): Promise<T> {
   if (response.status === 204 || response.status === 205) {
@@ -43,7 +32,7 @@ async function parseResponse<T>(response: Response): Promise<T> {
   }
 }
 
-async function http<T>(url: string, options: RequestInit = {}): Promise<T> {
+async function http<T>(url: string, options: RequestOptions = {}): Promise<T> {
   const method = (options.method ?? 'GET').toUpperCase();
   const startedAt = Date.now();
   const fullUrl = resolveUrl(url);
@@ -88,13 +77,16 @@ async function http<T>(url: string, options: RequestInit = {}): Promise<T> {
   }
 }
 
-export const getReq = async <T>(url: string, options?: RequestInit) =>
+/** Any method, with the API options (auth, token, revalidate…). */
+export const request = async <T>(url: string, options?: RequestOptions) => http<T>(url, options);
+
+export const getReq = async <T>(url: string, options?: RequestOptions) =>
   http<T>(url, { ...options, method: 'GET' });
 
 export const postReq = async <T>(
   url: string,
   body?: unknown,
-  options?: RequestInit,
+  options?: RequestOptions,
 ) =>
   http<T>(url, {
     ...options,
@@ -105,7 +97,7 @@ export const postReq = async <T>(
 export const putReq = async <T>(
   url: string,
   body?: unknown,
-  options?: RequestInit,
+  options?: RequestOptions,
 ) => {
   return http<T>(url, {
     ...options,
@@ -117,7 +109,7 @@ export const putReq = async <T>(
 export const patchReq = async <T>(
   url: string,
   body?: unknown,
-  options?: RequestInit,
+  options?: RequestOptions,
 ) =>
   http<T>(url, {
     ...options,
@@ -125,5 +117,5 @@ export const patchReq = async <T>(
     body: body as BodyInit | null | undefined,
   });
 
-export const deleteReq = async <T>(url: string, options?: RequestInit) =>
+export const deleteReq = async <T>(url: string, options?: RequestOptions) =>
   http<T>(url, { ...options, method: 'DELETE' });

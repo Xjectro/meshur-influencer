@@ -3,9 +3,9 @@
 import { Film, ImageIcon, Loader2, Plus, Search, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { loc, money } from '@/lib/format';
-import type { Post, ProductHit } from '@/lib/types';
-import { uploadImage } from '@/lib/upload';
+import { loc, money } from '@/shared/lib/format';
+import type { Post, ProductHit } from '@/shared/types';
+import { uploadImage } from '@/services/http/upload';
 import { useLocale, useT } from '@/shared/i18n/client';
 import { cn } from '@/shared/lib/utils';
 import { Card } from '@/shared/ui/m/card';

@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { showError } from './error-dialog';
-import type { ActionState } from '@/lib/form';
+import type { ActionState } from '@/shared/lib/form';
 import { useT } from '@/shared/i18n/client';
 
 /** A form bound to a server action; shows a toast with the (translated) result. */

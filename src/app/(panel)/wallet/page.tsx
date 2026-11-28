@@ -1,8 +1,8 @@
 import { Banknote, CheckCircle2, Clock, Hourglass, Wallet as WalletIcon } from 'lucide-react';
 import { requestPayout, saveIban } from '@/features/creator/actions';
-import { apiOr } from '@/lib/api';
-import { date, money } from '@/lib/format';
-import type { Payout, Wallet } from '@/lib/types';
+import { apiOr } from '@/services/http/api';
+import { date, money } from '@/shared/lib/format';
+import type { Payout, Wallet } from '@/shared/types';
 import Link from 'next/link';
 import { getT } from '@/shared/i18n/server';
 import { cn } from '@/shared/lib/utils';

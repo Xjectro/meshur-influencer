@@ -1,6 +1,6 @@
 import { LogOut } from 'lucide-react';
 import { logout } from '@/features/auth/actions';
-import type { User } from '@/lib/types';
+import type { User } from '@/shared/types';
 import { LangSwitch } from '@/shared/ui/m/lang-switch';
 import { Logo } from '@/shared/ui/m/logo';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarInset, SidebarProvider, SidebarRail, SidebarTrigger } from '@/shared/ui/primitives/sidebar';

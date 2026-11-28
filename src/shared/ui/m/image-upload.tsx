@@ -2,7 +2,7 @@
 
 import { ImagePlus, Loader2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { uploadImage } from '@/lib/upload';
+import { uploadImage } from '@/services/http/upload';
 import { useT } from '@/shared/i18n/client';
 import { cn } from '@/shared/lib/utils';
 

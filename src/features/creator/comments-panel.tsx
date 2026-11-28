@@ -2,7 +2,7 @@
 
 import { BadgeCheck, MessageCircle, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { PostComment } from '@/lib/types';
+import type { PostComment } from '@/shared/types';
 import { useT } from '@/shared/i18n/client';
 import { Card, Empty } from '@/shared/ui/m/card';
 import { confirmDialog } from '@/shared/ui/m/error-dialog';

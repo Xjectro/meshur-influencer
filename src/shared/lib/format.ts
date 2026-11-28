@@ -1,6 +1,6 @@
 import type { Locale } from '@/shared/i18n/config';
 import { LANG_TAG } from '@/shared/i18n/config';
-import type { L } from './types';
+import type { L } from '@/shared/types';
 
 export function loc(v: L | undefined | null, locale: Locale) {
   if (!v) return '';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useT } from '@/shared/i18n/client';
-import type { ActionState } from '@/lib/form';
+import type { ActionState } from '@/shared/lib/form';
 
 /** Shows an action's error (translated from its API error code) or success message. */
 export function FormMessage({ state }: { state: ActionState }) {

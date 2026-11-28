@@ -1,6 +1,6 @@
-import { getToken } from '@/lib/session';
+import { apiFetch } from '@/services/http/raw';
+import { getAccessToken } from '@/services/auth/token.service';
 
-const API = `${process.env.API_URL ?? 'http://localhost:3000'}/v1`;
 
 const KINDS = new Set(['video']);
 
@@ -11,14 +11,11 @@ const KINDS = new Set(['video']);
 export async function POST(req: Request, { params }: { params: Promise<{ kind: string }> }) {
   const { kind } = await params;
   if (!KINDS.has(kind)) return Response.json({ error: 'NOT_FOUND' }, { status: 404 });
-  const token = await getToken();
-  if (!token) return Response.json({ error: 'UNAUTHORIZED' }, { status: 401 });
-  const res = await fetch(`${API}/uploads/${kind}`, {
+  if (!(await getAccessToken())) return Response.json({ error: 'UNAUTHORIZED' }, { status: 401 });
+  const res = await apiFetch(`/uploads/${kind}`, {
     method: 'POST',
-    headers: { authorization: `Bearer ${token}`, 'content-type': req.headers.get('content-type') ?? '' },
+    headers: { 'content-type': req.headers.get('content-type') ?? '' },
     body: req.body,
-    // @ts-expect-error -- Node fetch needs this to stream a request body
-    duplex: 'half',
   }).catch(() => null);
   if (!res) return Response.json({ error: 'NETWORK' }, { status: 502 });
   const json = (await res.json().catch(() => ({}))) as { data?: { url?: string }; url?: string; message?: string };

@@ -1,6 +1,6 @@
 import { saveProfile } from '@/features/creator/actions';
-import { apiOr } from '@/lib/api';
-import type { Creator } from '@/lib/types';
+import { apiOr } from '@/services/http/api';
+import type { Creator } from '@/shared/types';
 import { getT } from '@/shared/i18n/server';
 import { ActionForm } from '@/shared/ui/m/action-form';
 import { Card, PageHeader } from '@/shared/ui/m/card';

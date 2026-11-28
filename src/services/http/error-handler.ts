@@ -17,7 +17,7 @@ export async function handleApiError(error: unknown): Promise<ApiError> {
     try {
       const data = await error.json();
       message = data?.message || data?.title || message;
-      code = data?.code;
+      code = data?.errorCode ?? data?.code; // the API sends `errorCode`
       details = data?.details || data;
       errors = data?.errors;
       title = data?.title;

@@ -1,8 +1,8 @@
 import { Clapperboard, ExternalLink, Eye, Heart, MessageCircle, MousePointerClick, Pencil, Plus, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { deletePost, setPostStatus } from '@/features/creator/actions';
-import { apiOr } from '@/lib/api';
-import type { CreatorStats, Post } from '@/lib/types';
+import { apiOr } from '@/services/http/api';
+import type { CreatorStats, Post } from '@/shared/types';
 import { getT } from '@/shared/i18n/server';
 import { ActButton } from '@/shared/ui/m/act-button';
 import { Badge, type Tone } from '@/shared/ui/m/badge';

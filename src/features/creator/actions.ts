@@ -1,10 +1,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { api } from '@/lib/api';
-import { str, type ActionState } from '@/lib/form';
-import { run } from '@/lib/run';
-import type { Post, ProductHit } from '@/lib/types';
+import { api } from '@/services/http/api';
+import { str, type ActionState } from '@/shared/lib/form';
+import { run } from '@/services/http/run';
+import type { Post, ProductHit } from '@/shared/types';
 
 type A = (prev: ActionState, fd: FormData) => Promise<ActionState>;
 
@@ -39,7 +39,7 @@ export const saveProfile: A = async (_, fd) => {
 };
 
 export async function postComments(postId: string) {
-  const r = await api<{ items: import('@/lib/types').PostComment[] }>(`/influencer/posts/${postId}/comments`, { query: { limit: 100 } });
+  const r = await api<{ items: import('@/shared/types').PostComment[] }>(`/influencer/posts/${postId}/comments`, { query: { limit: 100 } });
   return r.ok ? r.data.items : [];
 }
 
