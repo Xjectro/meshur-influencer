@@ -1,4 +1,4 @@
-import { Clapperboard, ExternalLink, LayoutDashboard, ShoppingBag, UserRound, Wallet } from 'lucide-react';
+import { Clapperboard, ExternalLink, LayoutDashboard, ShoppingBag, UserRound, Wallet, Handshake } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import { apiOr } from '@/services/http/api';
 import { getMe } from '@/services/auth/auth.service';
@@ -41,6 +41,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         { title: t('nav.content'), items: [
           { href: '/videos', label: t('nav.videos'), icon: <Clapperboard /> },
           { href: '/sales', label: t('nav.sales'), icon: <ShoppingBag /> },
+          { href: '/collabs', label: t('nav.collabs'), icon: <Handshake /> },
           { href: '/wallet', label: t('nav.wallet'), icon: <Wallet /> },
         ] },
         { title: t('nav.account'), items: [{ href: '/profile', label: t('nav.profile'), icon: <UserRound /> }] },

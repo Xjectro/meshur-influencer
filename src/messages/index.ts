@@ -2,7 +2,8 @@ import { commonEn, commonTr } from './common';
 
 const tr = {
   ...commonTr,
-  nav: { pano: 'Pano', wallet: 'Cüzdan', dashboard: 'Genel bakış', videos: 'Videolarım', sales: 'Satışlarım', profile: 'Profil', content: 'İçerik', account: 'Hesap', creatorCenter: 'Creator', viewProfile: 'Profilimi gör', menu: 'Menü' },
+  collab: { title: 'İş birliği teklifleri', subtitle: 'Satıcılar ürünlerini tanıtman için teklif gönderir; getirdiğin satışlardan ek komisyon kazanırsın.', extra: '+%{n} ek komisyon', replyPh: 'Satıcıya kısa bir not (isteğe bağlı)', accept: 'Kabul et', decline: 'Reddet', accepted: 'Teklifi kabul ettin', declined: 'Teklifi reddettin', empty: 'Henüz teklif yok', emptyText: 'Satıcılardan gelen teklifler burada görünür.', st: { pending: 'Bekliyor', accepted: 'Kabul edildi', declined: 'Reddedildi', cancelled: 'Geri çekildi' } },
+  nav: { collabs: 'İş birlikleri', pano: 'Pano', wallet: 'Cüzdan', dashboard: 'Genel bakış', videos: 'Videolarım', sales: 'Satışlarım', profile: 'Profil', content: 'İçerik', account: 'Hesap', creatorCenter: 'Creator', viewProfile: 'Profilimi gör', menu: 'Menü' },
   login: { title: 'Creator girişi', subtitle: 'Meşhur creator paneline hoş geldin. Hesabını Meşhur ekibi açar.' },
   dash: {
     title: 'Merhaba, {name}', subtitle: 'Videoların ve ref linkinin performansı', clicks: 'Tıklama', orders: 'Sipariş', revenue: 'Getirdiğin ciro', earnings: 'Kazancın',
@@ -47,7 +48,8 @@ type Messages = typeof tr;
 
 const en: Messages = {
   ...commonEn,
-  nav: { pano: 'Dashboard', wallet: 'Wallet', dashboard: 'Overview', videos: 'My videos', sales: 'My sales', profile: 'Profile', content: 'Content', account: 'Account', creatorCenter: 'Creator', viewProfile: 'View my profile', menu: 'Menu' },
+  collab: { title: 'Collaboration offers', subtitle: 'Sellers send offers to feature their products; you earn extra commission on the sales you bring.', extra: '+{n}% extra commission', replyPh: 'A short note to the seller (optional)', accept: 'Accept', decline: 'Decline', accepted: 'You accepted the offer', declined: 'You declined the offer', empty: 'No offers yet', emptyText: 'Offers from sellers show up here.', st: { pending: 'Pending', accepted: 'Accepted', declined: 'Declined', cancelled: 'Withdrawn' } },
+  nav: { collabs: 'Collaborations', pano: 'Dashboard', wallet: 'Wallet', dashboard: 'Overview', videos: 'My videos', sales: 'My sales', profile: 'Profile', content: 'Content', account: 'Account', creatorCenter: 'Creator', viewProfile: 'View my profile', menu: 'Menu' },
   login: { title: 'Creator sign in', subtitle: 'Welcome to the Meşhur creator center. Accounts are opened by the Meşhur team.' },
   dash: {
     title: 'Hi, {name}', subtitle: 'How your videos and referral link perform', clicks: 'Clicks', orders: 'Orders', revenue: 'Revenue you brought', earnings: 'Your earnings',
