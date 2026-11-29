@@ -21,7 +21,7 @@ export type BtnProps = {
 
 export function btnClass(variant: keyof typeof variants = 'primary', size: keyof typeof sizes = 'md', className?: string) {
   return cn(
-    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-200 ease-[cubic-bezier(.25,.1,.25,1)] select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',
+    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-200 ease-[cubic-bezier(.25,.1,.25,1)] select-none disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4',
     variants[variant],
     sizes[size],
     className,

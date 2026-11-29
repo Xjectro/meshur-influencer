@@ -10,6 +10,22 @@
 }
 
 @layer base {
+  /* Cursors: clickable → pointer, text fields → text, disabled → not-allowed, dragging → grab. */
+  a[href], button, summary, select, [role='button'], [role='tab'], [role='menuitem'], [role='option'], [role='switch'], [role='checkbox'],
+  [role='radio'], label:has(input[type='checkbox'], input[type='radio'], input[type='file']), label[for],
+  input:is([type='checkbox'], [type='radio'], [type='file'], [type='color'], [type='range'], [type='submit'], [type='button'], [type='reset'], [type='date'], [type='datetime-local'])
+  { cursor: pointer; }
+  input:not([type]), input:is([type='text'], [type='search'], [type='email'], [type='password'], [type='tel'], [type='url'], [type='number']), textarea, [contenteditable='true'] { cursor: text; }
+  [draggable='true'] { cursor: grab; }
+  [draggable='true']:active { cursor: grabbing; }
+  [aria-busy='true'] { cursor: progress; }
+}
+
+/* Unlayered on purpose: wins over a cursor-pointer class on a disabled control. */
+:is(button, input, select, textarea, fieldset):disabled, fieldset:disabled *, [aria-disabled='true'], [data-disabled]:not([data-disabled='false']),
+label:has(input:disabled) { cursor: not-allowed; }
+
+@layer base {
   * {
     border-color: hsl(var(--border));
   }
