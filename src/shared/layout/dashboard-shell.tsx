@@ -42,7 +42,11 @@ export function DashboardShell({ user, groups, suffix, footer, topAction, childr
             </form>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-5 sm:px-6 sm:py-7">{children}</main>
+        <main className="flex-1 py-5 sm:py-7">
+          <section>
+            <div className="container">{children}</div>
+          </section>
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );

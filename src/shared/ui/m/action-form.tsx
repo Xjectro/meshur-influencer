@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState, useEffect, useRef } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/shared/ui/m/toast';
 import { showError } from './error-dialog';
 import type { ActionState } from '@/shared/lib/form';
 import { useT } from '@/shared/i18n/client';

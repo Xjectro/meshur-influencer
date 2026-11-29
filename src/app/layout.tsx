@@ -6,7 +6,7 @@ import { LANG_TAG } from '@/shared/i18n/config';
 import { getLocale } from '@/shared/i18n/server';
 import { ClientProviders } from '@/shared/providers/client-provider';
 import { ErrorDialog } from '@/shared/ui/m/error-dialog';
-import { Toaster } from '@/shared/ui/primitives/sonner';
+import { NoticeDialog } from '@/shared/ui/m/notice-dialog';
 import { SITE_NAME, SITE_URL } from '@/shared/seo';
 import '@/styles/globals.css';
 
@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <I18nProvider locale={locale}>
             <NavigationEvents />
             {children}
-            <Toaster position="top-center" />
+            <NoticeDialog />
             <ErrorDialog />
           </I18nProvider>
         </ClientProviders>
